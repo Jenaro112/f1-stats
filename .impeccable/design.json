@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-15T00:00:00Z",
+  "title": "Design System: F1 Stats",
+  "extensions": {
+    "colorMeta": {
+      "carbon": { "role": "neutral", "displayName": "Carbón" },
+      "plate": { "role": "neutral", "displayName": "Placa" },
+      "bone": { "role": "neutral", "displayName": "Hueso" },
+      "paper": { "role": "neutral", "displayName": "Papel" },
+      "signal": { "role": "primary", "displayName": "Señal F1" },
+      "signal-ink": { "role": "primary", "displayName": "Señal (texto sobre carbón)" },
+      "signal-deep": { "role": "primary", "displayName": "Señal (texto sobre papel)" },
+      "gain": { "role": "tertiary", "displayName": "Posiciones ganadas" }
+    },
+    "typographyMeta": {
+      "hero": { "displayName": "Hero", "purpose": "Nombre del lugar de la próxima carrera." },
+      "display": { "displayName": "Display", "purpose": "Titulares de sección." },
+      "figure": { "displayName": "Cifra", "purpose": "Posiciones, puntos, dorsales, cuenta atrás." },
+      "label": { "displayName": "Etiqueta", "purpose": "Metadatos y cabeceras de columna." }
+    },
+    "shadows": [
+      { "name": "pass-lift", "value": "0 30px 80px -20px rgb(0 0 0 / 0.7)", "purpose": "Credencial del hero sobre la fotografía." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Entradas, revelados, hover y press." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Línea roja del hero y trazado que se dibuja." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Menú móvil." },
+      { "name": "press", "value": "transform 160ms ease-out, scale(0.97)", "purpose": "Feedback de pulsación." },
+      { "name": "reveal", "value": "opacity/transform 640ms ease-out, stagger 45ms", "purpose": "Revelado al scroll." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción primaria; una por vista.",
+      "html": "<a class=\"ds-btn ds-btn-primary\">Ver calendario <span>→</span></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px;font-family:Archivo,sans-serif;font-variation-settings:'wdth' 75;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent;border-radius:0;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 200ms ease}.ds-btn:active{transform:scale(.97)}.ds-btn-primary{background:#e10600;color:#fff}.ds-btn-primary:hover{background:#f21207}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción secundaria sobre carbón.",
+      "html": "<a class=\"ds-btn ds-btn-ghost\">Clasificación</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;height:48px;padding:0 20px;font-family:Archivo,sans-serif;font-variation-settings:'wdth' 75;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(237,234,228,.35);color:#edeae4;background:#0a0a0b}.ds-btn-ghost:hover{border-color:#edeae4}"
+    },
+    {
+      "name": "Session Row",
+      "kind": "custom",
+      "refersTo": "weekend-pass",
+      "description": "Fila de sesión de la credencial: el estado se lee en la forma de la línea.",
+      "html": "<div class=\"ds-pass\"><div class=\"ds-row\"><i class=\"ds-next\"></i><span>Libres 1</span><b>21:30</b></div><div class=\"ds-row\"><i class=\"ds-pend\"></i><span>Carrera</span><b>01:00</b></div></div>",
+      "css": ".ds-pass{background:#121214;border:1px solid #3c3c42;padding:8px 24px;color:#edeae4;font-family:Archivo,sans-serif}.ds-row{display:grid;grid-template-columns:16px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #2a2a2f}.ds-row b{font-variant-numeric:tabular-nums}.ds-next{display:block;height:6px;background:#e10600}.ds-pend{display:block;height:2px;background-image:linear-gradient(90deg,#75726c 0 3px,transparent 3px 6px);background-size:6px 2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El pase de paddock",
+    "overview": "La temporada se lee como una credencial: cada GP es un pase con sus sesiones como líneas de acceso. Radio cero, filetes de 1px, troquel de perforación y una sola tinta de alerta. Modo oscuro por la escena (fan de noche, en el móvil), con una banda de papel para las tablas densas.",
+    "keyCharacteristics": ["Archivo por su eje de anchura", "Cifras tabulares", "Longitud = cantidad", "Rojo sólo para lo siguiente"],
+    "rules": [
+      { "name": "La regla de una tinta", "body": "El rojo marca una sola cosa por zona: lo siguiente, el líder o la acción.", "section": "colors" },
+      { "name": "El estado es forma", "body": "Sólida = hecha, roja gruesa = siguiente, discontinua = pendiente.", "section": "colors" },
+      { "name": "Sin eyebrows", "body": "Ninguna etiqueta encima de un titular.", "section": "typography" }
+    ],
+    "dos": ["Dibuja cantidades a escala exacta", "Acredita imágenes y trazados", "Etiqueta lo derivado"],
+    "donts": ["Radios y tarjetas redondeadas", "Noticias o resultados inventados", "Logotipos oficiales como identidad propia"]
+  }
+}

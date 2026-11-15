@@ -1,26 +1,532 @@
 @import "tailwindcss";
 
+/* ==================================================================
+   F1 Stats — sistema visual "Pase de paddock"
+   Suelo carbón, placas grafito, tinta hueso, banda papel para tablas.
+   Rojo sólo para lo siguiente / en vivo / líder / acción primaria.
+   Radio cero. Filetes de 1px.
+   ================================================================== */
+
+@theme {
+  --color-carbon: #0a0a0b;
+  --color-plate: #121214;
+  --color-plate-2: #19191c;
+  --color-line: #2a2a2f;
+  --color-line-strong: #3c3c42;
+  --color-bone: #edeae4;
+  --color-mute: #a29f98;
+  --color-dim: #75726c;
+
+  --color-paper: #eeebe5;
+  --color-paper-2: #e4e0d8;
+  --color-paper-line: #cdc8bd;
+  --color-paper-ink: #0e0e10;
+  --color-paper-mute: #5c5953;
+
+  --color-signal: #e10600;
+  --color-signal-ink: #ff5146; /* rojo para texto pequeño sobre carbón (≥4.5:1) */
+  --color-signal-deep: #c00500; /* rojo para texto sobre papel */
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --radius-none: 0;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: clamp(16px, 4vw, 40px);
+  --section-y: clamp(80px, 11vw, 152px);
+  --nav-h: 60px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-carbon);
+  color: var(--color-bone);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Superficies del navegador también llevan el diseño */
+::selection {
+  background: var(--color-signal);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tipografía: Archivo, eje de anchura                                 */
+/* ------------------------------------------------------------------ */
+
+.type-wide {
+  font-variation-settings: "wdth" 125;
+}
+
+.type-cond {
+  font-variation-settings: "wdth" 75;
+}
+
+/* Titulares: expandida, negra, mayúsculas */
+.display {
+  font-variation-settings: "wdth" 125;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+/* Etiquetas: condensada, mayúsculas, espaciada */
+.label {
+  font-variation-settings: "wdth" 75;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.shell {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ------------------------------------------------------------------ */
+/* Controles                                                           */
+/* ------------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding-inline: 20px;
+  font-variation-settings: "wdth" 75;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--color-signal);
+  color: #fff;
+}
+
+.btn-ghost {
+  border-color: color-mix(in srgb, var(--color-bone) 35%, transparent);
+  color: var(--color-bone);
+}
+
+.btn-paper {
+  border-color: var(--color-paper-ink);
+  color: var(--color-paper-ink);
+}
+
+.btn .btn-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: #f21207;
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-bone);
+    background: color-mix(in srgb, var(--color-bone) 8%, transparent);
+  }
+  .btn-paper:hover {
+    background: var(--color-paper-ink);
+    color: var(--color-paper);
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+}
+
+/* Enlace con subrayado que se dibuja */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 260ms var(--ease-out), color 200ms ease;
+  padding-bottom: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-draw:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Credencial: perforaciones y filete de sector                        */
+/* ------------------------------------------------------------------ */
+
+/* Línea de perforación de credencial (troquel) */
+.perforation {
+  background-image: radial-gradient(circle, var(--perf-color, var(--color-line-strong)) 1px, transparent 1.4px);
+  background-size: 8px 2px;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+  height: 2px;
+}
+
+/* Filete de sector: se dibuja al entrar en pantalla */
+.sector-rule {
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-out);
+}
+
+/* ------------------------------------------------------------------ */
+/* Revelado al hacer scroll                                            */
+/* El contenido es visible por defecto; sólo lo que aún no se ha visto  */
+/* se oculta (lo marca RevealObserver tras hidratar).                   */
+/* ------------------------------------------------------------------ */
+
+[data-reveal] {
+  transition:
+    opacity 640ms var(--ease-out),
+    transform 640ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+
+[data-reveal].is-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.is-pending .sector-rule,
+.sector-rule.is-pending {
+  transform: scaleX(0);
+}
+
+/* Barras de cantidad: longitud exacta, crecen al revelarse */
+.qty-bar {
+  transform-origin: left center;
+  transform: scaleX(var(--v, 1));
+  transition: transform 820ms var(--ease-out);
+  transition-delay: calc(80ms + var(--i, 0) * 22ms);
+}
+
+.is-pending .qty-bar {
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  .qty-bar,
+  .sector-rule {
+    transition-property: opacity;
+    transition-duration: 200ms;
+    transition-delay: 0ms;
+  }
+  [data-reveal].is-pending {
+    transform: none;
+  }
+  .is-pending .qty-bar,
+  .is-pending .sector-rule,
+  .sector-rule.is-pending {
+    transform: scaleX(var(--v, 1));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero: entrada orquestada (un único momento)                          */
+/* ------------------------------------------------------------------ */
+
+@keyframes hero-photo {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes hero-title {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(24%);
+  }
+  to {
+    clip-path: inset(0 0 -10% 0);
+  }
+}
+
+@keyframes hero-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes pass-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    clip-path: inset(0 0 12% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero-photo {
+  animation: hero-photo 1400ms var(--ease-out) both;
+}
+
+.hero-title {
+  animation: hero-title 900ms var(--ease-out) 120ms both;
+}
+
+.hero-line {
+  transform-origin: left center;
+  animation: hero-line 1100ms var(--ease-in-out) 260ms both;
+}
+
+.hero-rise {
+  animation: rise-in 700ms var(--ease-out) both;
+  animation-delay: var(--d, 400ms);
+}
+
+.hero-pass {
+  animation: pass-in 900ms var(--ease-out) 520ms both;
+}
+
+.hero-pass li {
+  animation: rise-in 520ms var(--ease-out) both;
+  animation-delay: calc(820ms + var(--i, 0) * 55ms);
+}
+
+/* Trazado: se dibuja una vez y un punto rojo da la vuelta */
+@keyframes track-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.track-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: track-draw 1800ms var(--ease-in-out) 700ms both;
+}
+
+.track-static {
+  display: none;
+}
+
+/* Dígitos de la cuenta atrás: ruedan desde abajo */
+@keyframes digit-roll {
+  from {
+    transform: translateY(55%);
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+.digit {
+  display: inline-block;
+  animation: digit-roll 280ms var(--ease-out);
+}
+
+/* Pulso del estado "en vivo / siguiente" */
+@keyframes live-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.live-dot {
+  position: relative;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: live-pulse 1800ms var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo,
+  .hero-title,
+  .hero-line,
+  .hero-rise,
+  .hero-pass,
+  .hero-pass li {
+    animation: rise-fade 300ms ease both;
+    animation-delay: 0ms;
+  }
+  .track-line {
+    animation: none;
+  }
+  .track-runner {
+    display: none;
+  }
+  .track-static {
+    display: inline;
+  }
+  .digit {
+    animation: none;
+  }
+  .live-dot::after {
+    animation: none;
+  }
+}
+
+@keyframes rise-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Paneles que cambian (tabs, calendario)                               */
+/* ------------------------------------------------------------------ */
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+
+.panel-in {
+  animation: panel-in 240ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-in {
+    animation: rise-fade 160ms ease;
+  }
+}
+
+/* Indicador de tab por clip-path (copia superpuesta recortada) */
+.tab-clip {
+  transition: clip-path 320ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-clip {
+    transition-duration: 0ms;
+  }
+}
+
+/* Desplegables por grid-rows */
+.expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--ease-out);
+}
+
+.expand[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.expand > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expand {
+    transition: none;
+  }
+}
+
+/* Sin scrollbar visible en tiras horizontales táctiles */
+.scroll-strip {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.scroll-strip::-webkit-scrollbar {
+  display: none;
 }
